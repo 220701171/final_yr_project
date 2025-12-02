@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Medium – PraMo LearnHub</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fef6f3 0%, #fff5f0 100%);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .class-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .class-box {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .class-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .class-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .subject-item {
+            padding: 10px;
+            background: #fff3ed;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: #ff6b35;
+            border: 1px solid #ffd2c2;
+            font-size: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .subject-item:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        #backBtn {
+            display: inline-block;
+            margin-bottom: 25px;
+            padding: 12px 22px;
+            background: #ff6b35;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        #backBtn:hover {
+            background: #ff8c42;
+        }
+    </style>
+</head>
+<body>
+
+    <a id="backBtn" href="dashboard.html">⬅ Back to Dashboard</a>
+
+    <div class="title">Tamil Medium Textbooks 📚</div>
+    <div class="subtitle">Choose your class to view all subjects & textbooks</div>
+
+    <div class="class-container" id="classList"></div>
+
+    <script>
+        const classes = [6, 7, 8, 9, 10, 11, 12];
+
+        const subjects = [
+            { id: "maths", name: "📘 Mathematics – PDF" },
+            { id: "science", name: "🔬 Science – PDF" },
+            { id: "social", name: "🌍 Social Science – PDF" },
+            { id: "tamil", name: "📝 Tamil – PDF" },
+            { id: "english", name: "📖 English – PDF" }
+        ];
+
+        let html = "";
+
+        classes.forEach(std => {
+            html += `
+                <div class="class-box">
+                    <div class="class-title">${std}th Standard</div>
+
+                    <!-- NEW ALL SUBJECTS BOX -->
+                    <div class="subject-item"
+                        onclick="openAll(${std})">
+                        📚 View All Subjects – Complete PDF Pack
+                    </div>
+
+                    ${subjects.map(sub => `
+                        <div class="subject-item"
+                            onclick="openSubject(${std}, '${sub.id}')">
+                            ${sub.name}
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        });
+
+        document.getElementById("classList").innerHTML = html;
+
+        function openSubject(std, subject) {
+            localStorage.setItem("selectedClass", std);
+            localStorage.setItem("selectedSubject", subject);
+
+            window.location.href = "tamil_subject.html";
+        }
+
+        function openAll(std) {
+            localStorage.setItem("selectedClass", std);
+            window.location.href = std + "_tamil_all.html";
+        }
+    </script>
+
+</body>
+</html>
